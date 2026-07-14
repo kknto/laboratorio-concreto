@@ -2,6 +2,34 @@
 
 Esta guia describe el despliegue recomendado para una prueba piloto en Render.
 
+## Camino recomendado: Blueprint
+
+El repositorio incluye `render.yaml` en la raiz. Con ese archivo, Render puede crear
+en pocos clics:
+
+- Backend `laboratorio-concreto-api`.
+- Frontend `laboratorio-concreto`.
+- PostgreSQL `laboratorio-concreto-db`.
+- Disco persistente del backend montado en `/var/data`.
+- `SECRET_KEY` generado automaticamente.
+- Datos piloto cargados una sola vez con `seed_pilot_data --reset-passwords`.
+
+Pasos:
+
+1. Entrar a Render.
+2. Seleccionar `New +` -> `Blueprint`.
+3. Elegir el repositorio `kknto/laboratorio-concreto`.
+4. Confirmar la creacion de los recursos definidos en `render.yaml`.
+5. Esperar a que backend y frontend terminen de desplegar.
+6. Probar `https://laboratorio-concreto-api.onrender.com/api/health/`.
+7. Abrir `https://laboratorio-concreto.onrender.com`.
+
+Si Render asigna URLs diferentes porque el nombre ya existe, actualizar en el
+Dashboard estas variables:
+
+- Backend: `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`.
+- Frontend: `VITE_API_BASE_URL`.
+
 ## Arquitectura
 
 - Backend: Render Web Service `laboratorio-concreto-api`.
@@ -10,6 +38,8 @@ Esta guia describe el despliegue recomendado para una prueba piloto en Render.
 - Archivos generados: Render Persistent Disk montado en `/var/data`.
 
 No usar el filesystem efimero para PDFs, respaldos o evidencias.
+
+## Camino alterno: configuracion manual
 
 ## Backend
 

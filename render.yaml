@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: laboratorio-concreto-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn concrete_lims.wsgi:application
+    healthCheckPath: /api/health/
+    initialDeployHook: python manage.py seed_pilot_data --reset-passwords
+    disk:
+      name: media
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: laboratorio-concreto-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: laboratorio-concreto-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://laboratorio-concreto.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://laboratorio-concreto.onrender.com
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: BACKUP_ROOT
+        value: /var/data/backups
+
+  - type: web
+    name: laboratorio-concreto
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://laboratorio-concreto-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: laboratorio-concreto-db
+    plan: basic-256mb
