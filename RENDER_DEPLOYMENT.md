@@ -12,6 +12,7 @@ en pocos clics:
 - PostgreSQL `laboratorio-concreto-db`.
 - Disco persistente del backend montado en `/var/data`.
 - `SECRET_KEY` generado automaticamente.
+- Migraciones y catalogos base ejecutados antes de arrancar el backend.
 - Datos piloto cargados una sola vez con `seed_pilot_data --reset-passwords`.
 
 Pasos:
@@ -47,6 +48,7 @@ Crear un Web Service con:
 
 - Root Directory: `backend`
 - Build Command: `./build.sh`
+- Pre-Deploy Command: `python manage.py migrate && python manage.py seed_initial_data && python manage.py seed_field_equipment`
 - Start Command: `gunicorn concrete_lims.wsgi:application`
 - Health Check Path: `/api/health/`
 - Persistent Disk Mount Path: `/var/data`
