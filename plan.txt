@@ -1,0 +1,81 @@
+Implementación del Módulo de Trabajo de Campo
+Resumen
+Crear un módulo independiente llamado Trabajo de campo. La captura se realizará por secciones en tableta o celular, mientras que el sistema generará un PDF controlado y legible con toda la información obligatoria.
+La hoja actual MC-LBS-CC-MO-04 permanecerá vigente durante la validación. El formato digital se manejará como una nueva revisión documental y no sustituirá al acreditado hasta su aprobación formal por Calidad.
+Modelo de Datos
+Mantener FieldSheet como registro principal de la visita y agregar entidades relacionadas:
+Visita de campo: fecha, cliente, obra, localización, procedencia, elemento, f'c, revenimiento especificado, tipo de concreto, concretera, TMA, cemento, temperatura ambiente, laboratorista y residente.
+Muestras de la visita: número, ID, remisión, camión, volumen, ubicación, horarios de planta/obra/descarga, revenimientos obtenidos 1 y 2, temperatura del concreto, aire, observaciones y estatus de recolección.
+Equipo utilizado: catálogo de equipos con identificación individual y vigencia:
+placa, cono, termómetros, mazo, varillas, cucharón, carretilla, enrasador, flexómetro, olla/tapa de aire, báscula y placa enrasadora.
+Especímenes: entre 1 y 6 por muestra, tipo de molde, identificación, edad y fecha programada de ensayo.
+Firmas: realiza, revisa, autoriza y residente de obra.
+Revisión documental: código de formato, revisión, fecha de vigencia, métodos aplicables y datos de acreditación.
+Las fechas de ensayo se calcularán con fecha de muestreo + edad. Podrán corregirse únicamente con motivo y registro de auditoría.
+Los registros actuales de FieldSheet se migrarán como hojas de formato legado, conservando IDs, vínculos con muestras y bitácora.
+Flujo e Interfaz
+Agregar Trabajo de campo al menú y retirar la captura reducida de Base de datos.
+La pantalla móvil tendrá pasos:
+Obra y condiciones del muestreo.
+Remisiones, camiones y muestras.
+Tiempos y propiedades del concreto.
+Equipo utilizado.
+Moldes y programación de especímenes.
+Observaciones y revisión.
+Firmas y cierre.
+Comportamiento:
+Autoguardado como borrador.
+Borradores sin conexión almacenados en IndexedDB.
+Sin conexión no se permite firmar, aprobar ni asignar folio definitivo.
+Sincronización idempotente mediante UUID local.
+Los conflictos de versión no sobrescriben datos; requieren resolución del usuario.
+Estados de bitácora: Borrador → Enviada → Revisada → Aprobada.
+Una devolución regresa a borrador con motivo obligatorio.
+Estados de recolección: Pendiente → Programada → Recolectada → Recibida, con opción Cancelada.
+Una hoja aprobada queda inmutable; las correcciones generan una nueva versión.
+Firmas y PDF
+Técnico, revisor y autorizador: firma electrónica interna mediante reautenticación, usuario, fecha, hora y hash.
+Residente: firma táctil, nombre, fecha, dispositivo y técnico interno como testigo.
+Las firmas no podrán capturarse sin conexión.
+El PDF será generado automáticamente:
+Página 1: identificación, obra, condiciones y tabla de muestras/remisiones.
+Página 2: equipo, especímenes, observaciones, métodos, acreditación y firmas.
+Más de ocho muestras generarán páginas adicionales con encabezados repetidos.
+Incluirá folio, código de formato, revisión, versión y numeración de páginas.
+Los estatus internos de bitácora y recolección no aparecerán en el PDF.
+Mientras no esté aprobado, mostrará BORRADOR - DOCUMENTO NO CONTROLADO.
+API y Permisos
+Extender /api/field-sheets/ con datos anidados y acciones:
+Crear/actualizar borrador.
+Sincronizar borrador móvil.
+Enviar a revisión.
+Devolver con motivo.
+Revisar.
+Aprobar y emitir PDF.
+Registrar firma del residente.
+Consultar historial y descargar versión PDF.
+Permisos:
+Técnico de campo: crear, editar, sincronizar y enviar.
+Jefe de laboratorio/Calidad: revisar o devolver.
+Autorizador/Revisor: aprobar y emitir.
+Consulta: sólo lectura.
+Administrador: configuración y contingencia.
+Pruebas y Aceptación
+Validar todos los campos obligatorios proporcionados.
+Registrar varias remisiones en una visita.
+Generar de 1 a 6 especímenes por muestra.
+Calcular y auditar fechas de ensayo.
+Impedir uso de equipo vencido o bloqueado.
+Probar borrador sin conexión, sincronización y conflicto de versiones.
+Verificar firmas, hash e inmutabilidad después de aprobación.
+Comparar el PDF digital campo por campo contra el formato vigente.
+Confirmar migración de hojas existentes.
+Ejecutar pruebas por rol y flujo completo hasta generación de cilindros.
+Calidad realizará una lista de verificación y aprobará la nueva revisión antes de sustituir el formato actual.
+Supuestos
+El listado proporcionado es obligatorio, pero también se conservarán los equipos y métodos visibles en el PDF vigente.
+Una visita puede contener múltiples muestras/remisiones.
+Cada muestra admite hasta seis especímenes.
+El formato nuevo convivirá con el actual hasta su liberación documental.
+No se afirmará que el rediseño está aceptado por EMA hasta completar el control de cambios interno y la validación correspondiente.
+La documentación electrónica debe formar parte del sistema de gestión, conforme a los criterios de aplicación de EMA para ISO/IEC 17025.

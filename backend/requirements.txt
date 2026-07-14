@@ -1,0 +1,9 @@
+Django>=5.0,<6.0
+djangorestframework>=3.15,<4.0
+django-cors-headers>=4.4,<5.0
+dj-database-url>=2.2,<3.0
+gunicorn>=23,<24
+psycopg>=3.2,<4.0; platform_system == "Windows"
+psycopg[binary]>=3.2,<4.0; platform_system != "Windows"
+whitenoise>=6,<7; platform_system == "Windows"
+whitenoise[brotli]>=6,<7; platform_system != "Windows"

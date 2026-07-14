@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de usuario - Laboratorio de Concreto LIMS</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef5f1;
+      --ink: #14211a;
+      --muted: #52635a;
+      --line: #d9e4de;
+      --brand: #1f6b52;
+      --brand-2: #143127;
+      --accent: #f2c94c;
+      --danger: #b54747;
+      --warn: #8a6500;
+      --shadow: 0 16px 42px rgba(20, 33, 26, 0.11);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: var(--brand); }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 22px;
+      background: var(--brand-2);
+      color: #f7fbf8;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--brand-2);
+      font-weight: 900;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      color: #b9c9c0;
+      font-size: 13px;
+    }
+
+    .search-box {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .search-box label {
+      color: #dce8e1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 1px solid #3b5a4c;
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      color: #f7fbf8;
+      background: #203d31;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #a9bcb2;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+      margin: 18px 0;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: #eef6f1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      border-color: #4e7765;
+      background: #244535;
+    }
+
+    .side-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .side-actions button,
+    .side-actions a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 38px;
+      border: 1px solid #4e7765;
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      color: #eef6f1;
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .content {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #ffffff 0%, #eef5f1 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 850px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .meta-grid,
+    .quick-grid,
+    .module-grid,
+    .role-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quick-grid,
+    .module-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .tile strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .tile span,
+    .tile p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 4px 20px rgba(20, 33, 26, 0.04);
+      scroll-margin-top: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+
+    .section-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .section-body {
+      padding: 24px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      background: #fbfdfb;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--brand);
+      font-weight: 900;
+    }
+
+    details[open] summary::after {
+      content: "-";
+    }
+
+    .detail-content {
+      padding: 0 16px 16px;
+    }
+
+    .step-list {
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      min-height: 44px;
+      padding: 10px 12px 10px 54px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdfb;
+    }
+
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #ffffff;
+      background: var(--brand);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .callout {
+      margin: 16px 0;
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: #eef8f3;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: #fff8df;
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: #fff0f0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef5f1;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code,
+    .code {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 6px;
+      background: #f7faf8;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 0.95em;
+    }
+
+    pre {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #14211a;
+      color: #f7fbf8;
+    }
+
+    pre code {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      border: 1px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      color: #ffffff;
+      background: var(--brand);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      color: var(--brand);
+      background: #ffffff;
+    }
+
+    .figure {
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      background: #eef2ef;
+    }
+
+    .figure figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .image-button {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: #ffffff;
+      color: var(--brand);
+      cursor: pointer;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .flow .node {
+      position: relative;
+      min-height: 76px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfdfb;
+    }
+
+    .node strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .node span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .checklist label {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: #fbfdfb;
+      cursor: pointer;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #dfe8e2;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--brand);
+      transition: width 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(10, 18, 14, 0.82);
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-content {
+      max-width: min(1200px, 96vw);
+      max-height: 92vh;
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-content img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      background: #eef2ef;
+    }
+
+    .modal-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 14px;
+      color: #ffffff;
+      background: var(--brand);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    @media (max-width: 1080px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .meta-grid,
+      .quick-grid,
+      .module-grid,
+      .role-grid,
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .content {
+        padding: 14px;
+      }
+
+      .hero,
+      .section-body,
+      .section-header {
+        padding: 16px;
+      }
+
+      .nav,
+      .meta-grid,
+      .quick-grid,
+      .module-grid,
+      .role-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        display: grid;
+      }
+    }
+
+    @media print {
+      .sidebar,
+      .back-top,
+      .image-button,
+      .button-row,
+      .modal {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .content {
+        max-width: none;
+        padding: 0;
+      }
+
+      .section {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      details {
+        break-inside: avoid;
+      }
+
+      details:not([open]) .detail-content {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegacion del manual">
+      <div class="brand">
+        <div class="brand-mark">LC</div>
+        <div>
+          <h1>Laboratorio de Concreto</h1>
+          <span>Manual interactivo LIMS</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <label for="search">Buscar en el manual</label>
+        <input id="search" type="search" placeholder="Ejemplo: reporte, cilindro, equipo">
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#conceptos">Conceptos basicos</a>
+        <a href="#acceso">Acceso</a>
+        <a href="#pantalla">Pantalla</a>
+        <a href="#roles">Roles</a>
+        <a href="#expediente">Expediente</a>
+        <a href="#base-datos">Base de datos</a>
+        <a href="#campo">Trabajo de campo</a>
+        <a href="#operacion">Operacion</a>
+        <a href="#reportes">Reportes</a>
+        <a href="#inventario">Inventario</a>
+        <a href="#equipos">Equipos</a>
+        <a href="#calidad">Calidad</a>
+        <a href="#admin">Admin Django</a>
+        <a href="#respaldos">Respaldos</a>
+        <a href="#rutina">Rutina diaria</a>
+        <a href="#problemas">Problemas</a>
+        <a href="#glosario">Glosario</a>
+        <a href="#ejemplo">Flujo ejemplo</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+
+      <div class="side-actions">
+        <button type="button" id="openAll">Abrir todo</button>
+        <button type="button" id="closeAll">Cerrar todo</button>
+        <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <a href="MANUAL_USUARIO.md">Ver version Markdown</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero searchable" id="inicio">
+        <div>
+          <h2>Manual de usuario</h2>
+          <p>Guia paso a paso para operar el Laboratorio de Concreto LIMS sin conocimiento previo del laboratorio ni de la aplicacion.</p>
+        </div>
+        <div class="meta-grid">
+          <div class="tile">
+            <strong>Fecha</strong>
+            <span>1 de julio de 2026</span>
+          </div>
+          <div class="tile">
+            <strong>Sistema</strong>
+            <span>Laboratorio de Concreto LIMS</span>
+          </div>
+          <div class="tile">
+            <strong>Alcance</strong>
+            <span>Consulta, captura, campo, operacion, reportes, calidad y respaldos.</span>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Forma recomendada de uso:</strong> leer primero "Conceptos basicos", despues "Acceso" y luego el modulo que corresponda a su rol. Use el buscador cuando quiera encontrar una palabra especifica.
+        </div>
+        <figure class="figure">
+          <img src="docs/manual/imagenes/02-expediente.png" alt="Pantalla principal del modulo Expediente">
+          <figcaption>
+            <span>Pantalla principal de expediente</span>
+            <button class="image-button" type="button" data-image="docs/manual/imagenes/02-expediente.png">Ver grande</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section searchable" id="conceptos">
+        <div class="section-header">
+          <div>
+            <h2>1. Conceptos basicos</h2>
+            <p>Vocabulario minimo para entender que esta capturando.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="module-grid">
+            <div class="tile"><strong>Cliente</strong><span>Empresa o persona que solicita el servicio. Ejemplo: Constructora Caribe Piloto.</span></div>
+            <div class="tile"><strong>Obra</strong><span>Proyecto fisico donde se toma o ensaya concreto. Ejemplo: Edificio Administrativo Piloto.</span></div>
+            <div class="tile"><strong>Solicitud</strong><span>Encargo formal del cliente. Agrupa hoja de campo, muestras, cilindros, ensayos y reportes.</span></div>
+            <div class="tile"><strong>Hoja de campo</strong><span>Registro que llena el tecnico en obra: ubicacion, remisiones, concreto, equipo, especimenes y firmas.</span></div>
+            <div class="tile"><strong>Muestra</strong><span>Porcion de concreto tomada durante el colado. De ella se preparan cilindros.</span></div>
+            <div class="tile"><strong>Cilindro</strong><span>Especimen de concreto que se cura y luego se rompe en compresion.</span></div>
+            <div class="tile"><strong>Pileta</strong><span>Lugar donde los cilindros se curan hasta su fecha de ensayo.</span></div>
+            <div class="tile"><strong>Ruptura</strong><span>Ensayo donde la prensa aplica carga al cilindro y se calcula resistencia.</span></div>
+            <div class="tile"><strong>Reporte</strong><span>PDF controlado del resultado. Si ya fue emitido, se cancela y sustituye con motivo.</span></div>
+            <div class="tile"><strong>Equipo critico</strong><span>Equipo que afecta resultados: prensa, bascula, termometro, cono, varilla, etc.</span></div>
+            <div class="tile"><strong>Calibracion</strong><span>Evidencia de que un equipo esta verificado y vigente.</span></div>
+            <div class="tile"><strong>Auditoria</strong><span>Historial automatico: quien hizo que, cuando y sobre que registro.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="acceso">
+        <div class="section-header">
+          <div>
+            <h2>2. Acceso al sistema</h2>
+            <p>Como abrir la aplicacion, iniciar sesion y cerrar sesion.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <details open>
+            <summary>Direcciones habituales</summary>
+            <div class="detail-content">
+              <div class="quick-grid">
+                <div class="tile"><strong>Aplicacion web</strong><span class="code">http://127.0.0.1:5173</span></div>
+                <div class="tile"><strong>Administracion Django</strong><span class="code">http://127.0.0.1:8000/admin/</span></div>
+                <div class="tile"><strong>API tecnica</strong><span class="code">http://127.0.0.1:8000/api/</span></div>
+                <div class="tile"><strong>Servidor LAN</strong><span>Si el sistema esta en otra computadora, pedir la direccion al responsable de sistemas.</span></div>
+              </div>
+            </div>
+          </details>
+
+          <details open>
+            <summary>Inicio de sesion</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Abrir la aplicacion web.</li>
+                <li>Escribir usuario.</li>
+                <li>Escribir contrasena.</li>
+                <li>Presionar <span class="code">Entrar</span>.</li>
+              </ol>
+              <figure class="figure">
+                <img src="docs/manual/imagenes/01-login.png" alt="Pantalla de inicio de sesion">
+                <figcaption><span>Inicio de sesion</span><button class="image-button" type="button" data-image="docs/manual/imagenes/01-login.png">Ver grande</button></figcaption>
+              </figure>
+              <div class="callout warn">
+                <strong>Credencial inicial de desarrollo:</strong> usuario <span class="code">admin</span>, contrasena <span class="code">admin12345</span>. Debe cambiarse antes de operar con datos reales.
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Usuario piloto</th><th>Rol</th><th>Uso principal</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="code">admin_piloto</span></td><td>Administrador</td><td>Configuracion y contingencia</td></tr>
+                    <tr><td><span class="code">calidad</span></td><td>Calidad</td><td>Equipos, calibraciones, documentos y no conformidades</td></tr>
+                    <tr><td><span class="code">jefe_laboratorio</span></td><td>Jefe de laboratorio</td><td>Supervision tecnica</td></tr>
+                    <tr><td><span class="code">tecnico_campo</span></td><td>Tecnico de campo</td><td>Hojas de campo</td></tr>
+                    <tr><td><span class="code">tecnico_laboratorio</span></td><td>Tecnico de laboratorio</td><td>Retiro y ruptura</td></tr>
+                    <tr><td><span class="code">capturista</span></td><td>Capturista</td><td>Clientes, obras, solicitudes y muestras</td></tr>
+                    <tr><td><span class="code">revisor</span></td><td>Revisor</td><td>Aprobacion y emision</td></tr>
+                    <tr><td><span class="code">consulta</span></td><td>Cliente/consulta</td><td>Consulta sin escritura</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Contrasena piloto comun, si no fue cambiada: <span class="code">Piloto2026!</span></p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Cerrar sesion</summary>
+            <div class="detail-content">
+              <p>En la parte superior derecha aparece un boton con el usuario activo. Presionarlo para cerrar sesion. Si se comparte computadora, siempre cerrar sesion al terminar.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="pantalla">
+        <div class="section-header">
+          <div>
+            <h2>3. Organizacion de la pantalla</h2>
+            <p>Partes principales de la interfaz.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="quick-grid">
+            <div class="tile"><strong>Menu lateral</strong><span>Contiene los modulos: Expediente, Trabajo de campo, Operacion, Reportes, Inventario, Equipos, Calidad y Base de datos.</span></div>
+            <div class="tile"><strong>Barra superior</strong><span>Muestra modulo activo, boton Actualizar y usuario.</span></div>
+            <div class="tile"><strong>Area de trabajo</strong><span>Contiene formularios, tablas, estados y botones.</span></div>
+            <div class="tile"><strong>Actualizar</strong><span>Vuelve a cargar informacion desde el servidor. Usarlo cuando otro usuario capture o modifique datos.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="roles">
+        <div class="section-header">
+          <div>
+            <h2>4. Roles y permisos</h2>
+            <p>Que puede hacer cada usuario.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="role-grid">
+            <div class="tile"><strong>Administrador</strong><span>Todo el sistema, configuracion y contingencias.</span></div>
+            <div class="tile"><strong>Calidad</strong><span>Equipos, calibraciones, documentos, no conformidades, revision y aprobaciones permitidas.</span></div>
+            <div class="tile"><strong>Jefe de laboratorio</strong><span>Supervision tecnica, operacion, equipos, inventario y aprobaciones permitidas.</span></div>
+            <div class="tile"><strong>Tecnico de campo</strong><span>Capturar hojas de campo, sincronizar, enviar y firmar residente.</span></div>
+            <div class="tile"><strong>Tecnico de laboratorio</strong><span>Retirar cilindros, descartar cilindros y capturar rupturas.</span></div>
+            <div class="tile"><strong>Capturista</strong><span>Registrar clientes, obras, solicitudes, muestras, cilindros e inventario operativo.</span></div>
+            <div class="tile"><strong>Revisor</strong><span>Revisar, aprobar y emitir reportes.</span></div>
+            <div class="tile"><strong>Cliente/consulta</strong><span>Consultar informacion sin escritura.</span></div>
+          </div>
+          <div class="callout">
+            Si un boton aparece deshabilitado, revise rol, informacion obligatoria, estado del registro, conexion y vigencia del equipo.
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="expediente">
+        <div class="section-header">
+          <div>
+            <h2>5. Modulo Expediente</h2>
+            <p>Consulta completa de la historia de una solicitud.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/02-expediente.png" alt="Modulo Expediente">
+            <figcaption><span>Modulo Expediente</span><button class="image-button" type="button" data-image="docs/manual/imagenes/02-expediente.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Para que sirve</summary>
+            <div class="detail-content">
+              <p>Es el mejor lugar para responder: "que paso con este servicio?". Permite ver solicitud, hoja de campo, muestras, cilindros, ensayos y reportes.</p>
+            </div>
+          </details>
+          <details open>
+            <summary>Como consultar un expediente</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Entrar al modulo <span class="code">Expediente</span>.</li>
+                <li>En <span class="code">Selector de expediente</span>, elegir la solicitud.</li>
+                <li>Para ver todo, dejar <span class="code">Todas las muestras de la solicitud</span>.</li>
+                <li>Para filtrar, elegir una muestra especifica.</li>
+                <li>Revisar <span class="code">Flujo del expediente</span>, cilindros, ensayos y reportes.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Estados comunes de cilindros</summary>
+            <div class="detail-content">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Estado</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td>En curado</td><td>El cilindro sigue en pileta o aun no esta listo.</td></tr>
+                    <tr><td>En espera de ruptura</td><td>Ya se retiro y falta ensayarlo.</td></tr>
+                    <tr><td>Ensayado</td><td>Ya tiene ruptura capturada.</td></tr>
+                    <tr><td>Descartado</td><td>No se usara; debe existir motivo.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="base-datos">
+        <div class="section-header">
+          <div>
+            <h2>6. Modulo Base de datos</h2>
+            <p>Captura de cliente, obra, solicitud y muestra.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/09-base-datos.png" alt="Modulo Base de datos">
+            <figcaption><span>Modulo Base de datos</span><button class="image-button" type="button" data-image="docs/manual/imagenes/09-base-datos.png">Ver grande</button></figcaption>
+          </figure>
+          <div class="flow">
+            <div class="node"><strong>1. Cliente</strong><span>Empresa o persona que solicita.</span></div>
+            <div class="node"><strong>2. Obra</strong><span>Proyecto del cliente.</span></div>
+            <div class="node"><strong>3. Solicitud</strong><span>Encargo formal del servicio.</span></div>
+            <div class="node"><strong>4. Muestra</strong><span>Concreto tomado para especimenes.</span></div>
+            <div class="node"><strong>5. Auditoria</strong><span>Confirmar guardado en registros recientes.</span></div>
+          </div>
+          <details open>
+            <summary>Crear cliente</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Ir a <span class="code">Base de datos</span>.</li>
+                <li>Buscar el panel <span class="code">Cliente</span>.</li>
+                <li>Capturar codigo, nombre, contacto, correo y telefono.</li>
+                <li>Presionar <span class="code">Registrar cliente</span>.</li>
+              </ol>
+              <p>Recomendacion de codigo: usar una clave corta y unica, por ejemplo <span class="code">CLI-2026-001</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Crear obra</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Seleccionar cliente.</li>
+                <li>Capturar codigo, nombre de obra, ubicacion y contrato si aplica.</li>
+                <li>Presionar <span class="code">Registrar obra</span>.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Crear solicitud de servicio</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Seleccionar obra.</li>
+                <li>Capturar codigo, solicitado por y descripcion del servicio.</li>
+                <li>Presionar <span class="code">Registrar solicitud</span>.</li>
+              </ol>
+              <p>Ejemplo de descripcion: <span class="code">Muestreo y ensayo de cilindros de concreto a compresion</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Crear muestra</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Seleccionar solicitud.</li>
+                <li>Vincular hoja de campo si ya existe, o dejar sin hoja vinculada.</li>
+                <li>Capturar codigo, fecha de colado, mezcla y datos requeridos.</li>
+                <li>Presionar <span class="code">Registrar muestra</span>.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="campo">
+        <div class="section-header">
+          <div>
+            <h2>7. Modulo Trabajo de campo</h2>
+            <p>Captura movil de hoja de campo, remisiones, equipo, firmas y PDF.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/03-trabajo-campo.png" alt="Modulo Trabajo de campo">
+            <figcaption><span>Trabajo de campo en escritorio</span><button class="image-button" type="button" data-image="docs/manual/imagenes/03-trabajo-campo.png">Ver grande</button></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="docs/manual/imagenes/10-trabajo-campo-movil.png" alt="Modulo Trabajo de campo en movil">
+            <figcaption><span>Trabajo de campo en movil</span><button class="image-button" type="button" data-image="docs/manual/imagenes/10-trabajo-campo-movil.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Que se captura</summary>
+            <div class="detail-content">
+              <div class="quick-grid">
+                <div class="tile"><strong>Obra</strong><span>Solicitud, fecha, laboratorista, residente, ubicacion, elemento, f'c y condiciones.</span></div>
+                <div class="tile"><strong>Remisiones</strong><span>Camion, volumen, horarios, revenimientos, temperatura, aire, observaciones y especimenes.</span></div>
+                <div class="tile"><strong>Equipo</strong><span>Equipo usado, identificacion, bloqueo y vigencia de calibracion.</span></div>
+                <div class="tile"><strong>Cierre</strong><span>Formato, revision, metodos, acreditacion, observaciones, firmas y PDF.</span></div>
+              </div>
+            </div>
+          </details>
+          <details open>
+            <summary>Pasos de captura</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li><strong>Obra:</strong> solicitud, codigo local, fecha, laboratorista, residente, localizacion, procedencia, elemento, revenimiento, f'c, temperatura, tipo de concreto, concretera, TMA y cemento.</li>
+                <li><strong>Remisiones:</strong> numero de muestra, ID, remision, camion, volumen, ubicacion, horarios, propiedades del concreto, observaciones y especimenes.</li>
+                <li><strong>Equipo:</strong> seleccionar el equipo realmente usado. No usar equipos bloqueados o vencidos.</li>
+                <li><strong>Cierre:</strong> capturar formato, revision, fecha de vigencia, metodos, acreditacion y observaciones generales.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Especimenes y fecha de ensayo</summary>
+            <div class="detail-content">
+              <p>Por muestra se permiten de 1 a 6 especimenes. Para cada uno capture secuencia, identificacion, tipo de molde, identificacion del molde, edad y fecha programada.</p>
+              <div class="callout">La fecha normal de ensayo es <span class="code">fecha de muestreo + edad del especimen</span>. Si se cambia manualmente, debe existir motivo.</div>
+            </div>
+          </details>
+          <details>
+            <summary>Modo sin conexion</summary>
+            <div class="detail-content">
+              <ul>
+                <li>La captura puede guardarse localmente si no hay conexion.</li>
+                <li>Sin conexion no se debe firmar, revisar ni aprobar.</li>
+                <li>Al recuperar conexion, presionar <span class="code">Sincronizar cola</span>.</li>
+                <li>Si aparece conflicto de version, actualizar y revisar antes de guardar de nuevo.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Flujo de estados</summary>
+            <div class="detail-content">
+              <div class="flow">
+                <div class="node"><strong>Borrador</strong><span>Captura editable.</span></div>
+                <div class="node"><strong>Enviada</strong><span>Lista para revision.</span></div>
+                <div class="node"><strong>Revisada</strong><span>Validada tecnicamente.</span></div>
+                <div class="node"><strong>Aprobada</strong><span>Bloqueada y controlada.</span></div>
+                <div class="node"><strong>Nueva version</strong><span>Correccion sin modificar original.</span></div>
+              </div>
+              <p>Acciones disponibles: enviar y firmar, revisar y firmar, aprobar y emitir, devolver, generar PDF, abrir PDF y crear nueva version.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Firmas</summary>
+            <div class="detail-content">
+              <p><strong>Residente:</strong> firma tactil, nombre, dispositivo y tecnico interno como testigo.</p>
+              <p><strong>Internas:</strong> para enviar, revisar o aprobar puede pedirse reautenticacion. Nunca firmar con el usuario de otra persona.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Errores comunes</summary>
+            <div class="detail-content">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Situacion</th><th>Que significa</th><th>Que hacer</th></tr></thead>
+                  <tbody>
+                    <tr><td>Equipo sin calibracion vigente</td><td>No esta cubierto para la fecha de muestreo.</td><td>Avisar a Calidad; registrar calibracion o usar equipo valido.</td></tr>
+                    <tr><td>Equipo bloqueado</td><td>Calidad no lo ha liberado.</td><td>No usarlo hasta desbloqueo formal.</td></tr>
+                    <tr><td>Conflicto de version</td><td>Otro usuario modifico la hoja.</td><td>Actualizar y comparar antes de guardar.</td></tr>
+                    <tr><td>Sin conexion</td><td>No hay comunicacion con servidor.</td><td>Seguir capturando borrador si aplica; sincronizar al volver.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="operacion">
+        <div class="section-header">
+          <div>
+            <h2>8. Modulo Operacion</h2>
+            <p>Retiro de pileta, descarte, alta masiva y ruptura.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/04-operacion.png" alt="Modulo Operacion">
+            <figcaption><span>Modulo Operacion</span><button class="image-button" type="button" data-image="docs/manual/imagenes/04-operacion.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Retiro diario de pileta</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Entrar a <span class="code">Operacion</span>.</li>
+                <li>Revisar <span class="code">Retiro diario de pileta</span>.</li>
+                <li>Localizar el cilindro.</li>
+                <li>Presionar <span class="code">Retirar</span>.</li>
+                <li>El cilindro pasa a <span class="code">En espera de ruptura</span>.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Descartar cilindro</summary>
+            <div class="detail-content">
+              <p>Usar solo si el cilindro no se puede ensayar. Escribir un motivo claro antes de descartar.</p>
+              <p>Ejemplos: <span class="code">Cilindro danado durante traslado</span>, <span class="code">Identificacion ilegible</span>, <span class="code">Especimen fuera de tolerancia dimensional</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Alta masiva de cilindros</summary>
+            <div class="detail-content">
+              <p>Capture muestra, cantidad, numero inicial, edad objetivo, ubicacion en pileta y dimensiones. Despues presione <span class="code">Crear cilindros</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Captura de ruptura</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Elegir cilindro pendiente.</li>
+                <li>Seleccionar equipo de compresion.</li>
+                <li>Capturar carga maxima.</li>
+                <li>Capturar tipo de fractura.</li>
+                <li>Presionar <span class="code">Registrar ruptura</span>.</li>
+              </ol>
+              <div class="callout danger">No capturar ruptura con equipo vencido, bloqueado o incorrecto.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="reportes">
+        <div class="section-header">
+          <div>
+            <h2>9. Modulo Reportes</h2>
+            <p>Emision, consulta, cancelacion y sustitucion de informes PDF.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/05-reportes.png" alt="Modulo Reportes">
+            <figcaption><span>Modulo Reportes</span><button class="image-button" type="button" data-image="docs/manual/imagenes/05-reportes.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Emitir reporte</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Ir a <span class="code">Reportes</span>.</li>
+                <li>Buscar <span class="code">Ensayos pendientes de revision</span>.</li>
+                <li>Confirmar que el ensayo corresponde al expediente correcto.</li>
+                <li>Presionar <span class="code">Aprobar y emitir</span>.</li>
+                <li>Abrir el PDF generado.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Filtrar y consultar</summary>
+            <div class="detail-content">
+              <p>Puede filtrar por folio, cliente, obra, cilindro, estado o solicitud. Use <span class="code">Limpiar filtros</span> para regresar a la vista completa.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Cancelar y sustituir</summary>
+            <div class="detail-content">
+              <p>Un reporte emitido no debe editarse directamente. Si hay correccion, escriba motivo y use <span class="code">Cancelar y sustituir</span>.</p>
+              <div class="callout warn">No usar sustitucion para ocultar errores. El motivo debe ser claro y auditable.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="inventario">
+        <div class="section-header">
+          <div>
+            <h2>10. Modulo Inventario</h2>
+            <p>Alta de insumos y movimientos de existencia.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/06-inventario.png" alt="Modulo Inventario">
+            <figcaption><span>Modulo Inventario</span><button class="image-button" type="button" data-image="docs/manual/imagenes/06-inventario.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Alta de item</summary>
+            <div class="detail-content">
+              <p>Capture codigo, nombre, categoria, unidad, existencia minima, proveedor y lote si aplica. Presione <span class="code">Registrar item</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Movimiento de inventario</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Seleccionar item.</li>
+                <li>Seleccionar tipo: entrada, salida o ajuste.</li>
+                <li>Capturar cantidad.</li>
+                <li>Escribir motivo.</li>
+                <li>Presionar <span class="code">Registrar movimiento</span>.</li>
+              </ol>
+              <p>Motivos claros: <span class="code">Compra</span>, <span class="code">Uso en campo</span>, <span class="code">Correccion por conteo fisico</span>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="equipos">
+        <div class="section-header">
+          <div>
+            <h2>11. Modulo Equipos</h2>
+            <p>Control de equipos criticos y calibraciones.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/07-equipos.png" alt="Modulo Equipos">
+            <figcaption><span>Modulo Equipos</span><button class="image-button" type="button" data-image="docs/manual/imagenes/07-equipos.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Alta de equipo</summary>
+            <div class="detail-content">
+              <p>Capture codigo, nombre, tipo, serie, ubicacion y si esta bloqueado. Presione <span class="code">Registrar equipo</span>.</p>
+              <p>Tipos comunes: maquina de compresion, bascula, termometro, cono de revenimiento, varilla y equipo de contenido de aire.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Bloqueo de equipo</summary>
+            <div class="detail-content">
+              <p>Bloquear cuando no tiene identificacion, no tiene calibracion, esta danado, esta fuera de servicio o Calidad aun no lo libera.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Registrar calibracion</summary>
+            <div class="detail-content">
+              <ol class="step-list">
+                <li>Seleccionar equipo.</li>
+                <li>Capturar codigo, proveedor, numero de certificado, fecha inicial y fecha final.</li>
+                <li>Presionar <span class="code">Registrar calibracion</span>.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="calidad">
+        <div class="section-header">
+          <div>
+            <h2>12. Modulo Calidad</h2>
+            <p>Auditoria, no conformidades, documentos y riesgos.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <figure class="figure">
+            <img src="docs/manual/imagenes/08-calidad.png" alt="Modulo Calidad">
+            <figcaption><span>Modulo Calidad</span><button class="image-button" type="button" data-image="docs/manual/imagenes/08-calidad.png">Ver grande</button></figcaption>
+          </figure>
+          <details open>
+            <summary>Control de calidad y paquete de auditoria</summary>
+            <div class="detail-content">
+              <p>Revise reportes emitidos, equipos sin calibracion vigente, inventario bajo minimo, no conformidades abiertas, documentos aprobados y auditoria reciente.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Alta de no conformidad</summary>
+            <div class="detail-content">
+              <p>Capture codigo, fuente, descripcion, estado, causa raiz, accion correctiva y fecha compromiso. Presione <span class="code">Registrar no conformidad</span>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Seguimiento y cierre</summary>
+            <div class="detail-content">
+              <p>Edite causa raiz, accion correctiva, fecha compromiso o estado. Antes de cerrar debe existir accion correctiva suficiente.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Documento controlado</summary>
+            <div class="detail-content">
+              <p>Registre procedimientos, formatos, metodos de ensayo o politicas. Capture codigo, titulo, tipo, revision, fecha vigente, estado y requisitos asociados. Cuando este revisado, presione <span class="code">Aprobar</span>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="admin">
+        <div class="section-header">
+          <div>
+            <h2>13. Administracion Django</h2>
+            <p>Pantalla tecnica para administradores.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Entrada habitual: <span class="code">http://127.0.0.1:8000/admin/</span></p>
+          <div class="callout warn">Usarla con cuidado. No se recomienda que usuarios operativos trabajen normalmente desde Admin si la funcion existe en la aplicacion web.</div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="respaldos">
+        <div class="section-header">
+          <div>
+            <h2>14. Respaldo y restauracion</h2>
+            <p>Acciones para administrador o responsable de sistemas.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <details open>
+            <summary>Crear respaldo</summary>
+            <div class="detail-content">
+              <pre><code>.\.venv\bin\python.exe backend\manage.py create_backup</code></pre>
+              <p>El respaldo se guarda en <span class="code">backend/backups/</span> e incluye base SQLite y archivos media.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Restaurar respaldo</summary>
+            <div class="detail-content">
+              <p>Detener primero el servidor Django. Luego ejecutar:</p>
+              <pre><code>.\.venv\bin\python.exe backend\manage.py restore_backup C:\ruta\respaldo.zip --confirm</code></pre>
+              <p>Despues de restaurar:</p>
+              <pre><code>.\.venv\bin\python.exe backend\manage.py check
+.\.venv\bin\python.exe backend\manage.py test lab</code></pre>
+            </div>
+          </details>
+          <div class="callout">Crear respaldo antes de cambios grandes, guardar copia externa y probar restauracion periodicamente.</div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="rutina">
+        <div class="section-header">
+          <div>
+            <h2>15. Rutina diaria recomendada</h2>
+            <p>Secuencia operativa para inicio, dia y cierre.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="quick-grid">
+            <div class="tile"><strong>Inicio del dia</strong><span>Iniciar sesion, actualizar, revisar alertas EMA, equipos vencidos, cilindros a retirar, ensayos pendientes e inventario bajo.</span></div>
+            <div class="tile"><strong>Durante el dia</strong><span>Capturar campo, sincronizar pendientes, registrar retiros, rupturas, reportes y desviaciones.</span></div>
+            <div class="tile"><strong>Cierre</strong><span>Revisar auditoria, hojas pendientes, reportes del dia, respaldos y cerrar sesion.</span></div>
+            <div class="tile"><strong>Regla principal</strong><span>No dejar capturas criticas sin sincronizar o sin responsable.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="problemas">
+        <div class="section-header">
+          <div>
+            <h2>16. Que hacer si algo no funciona</h2>
+            <p>Tabla rapida de problemas comunes.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Problema</th><th>Posible causa</th><th>Accion</th></tr></thead>
+              <tbody>
+                <tr><td>No puedo entrar</td><td>Usuario o contrasena incorrectos</td><td>Verificar credenciales con administrador.</td></tr>
+                <tr><td>La pantalla no carga datos</td><td>Backend apagado o sin conexion</td><td>Confirmar servidor y presionar Actualizar.</td></tr>
+                <tr><td>Boton deshabilitado</td><td>Falta permiso, dato o estado correcto</td><td>Revisar rol y campos obligatorios.</td></tr>
+                <tr><td>Error 403</td><td>No tiene permiso</td><td>Pedir cambio de rol o que lo ejecute quien corresponda.</td></tr>
+                <tr><td>Error 401</td><td>Sesion no valida</td><td>Cerrar sesion y entrar de nuevo.</td></tr>
+                <tr><td>No aparece cliente/obra/solicitud</td><td>No se guardo o falta actualizar</td><td>Presionar Actualizar; buscar en Base de datos.</td></tr>
+                <tr><td>No puedo emitir reporte</td><td>No hay ensayo pendiente o falta rol</td><td>Revisar Operacion y usuario.</td></tr>
+                <tr><td>No puedo usar equipo</td><td>Equipo bloqueado o sin calibracion</td><td>Revisar Equipos y Calidad.</td></tr>
+                <tr><td>PDF no abre</td><td>Archivo no generado o servidor no disponible</td><td>Generar PDF de nuevo y revisar servidor.</td></tr>
+                <tr><td>Captura offline no sincroniza</td><td>Sin conexion o conflicto de version</td><td>Recuperar conexion, actualizar y resolver conflicto.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="glosario">
+        <div class="section-header">
+          <div>
+            <h2>17. Glosario rapido</h2>
+            <p>Definiciones cortas para consulta.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Termino</th><th>Explicacion sencilla</th></tr></thead>
+              <tbody>
+                <tr><td>LIMS</td><td>Sistema para administrar informacion del laboratorio.</td></tr>
+                <tr><td>Trazabilidad</td><td>Capacidad de saber origen, cambios y responsables de un dato.</td></tr>
+                <tr><td>Solicitud</td><td>Encargo del cliente al laboratorio.</td></tr>
+                <tr><td>Hoja de campo</td><td>Registro de lo ocurrido en obra.</td></tr>
+                <tr><td>Remision</td><td>Documento o referencia de entrega de concreto.</td></tr>
+                <tr><td>Muestra</td><td>Concreto tomado para fabricar especimenes.</td></tr>
+                <tr><td>Cilindro</td><td>Especimen de concreto para ensayo.</td></tr>
+                <tr><td>Pileta</td><td>Lugar de curado.</td></tr>
+                <tr><td>Ruptura</td><td>Ensayo de compresion.</td></tr>
+                <tr><td>f'c</td><td>Resistencia especificada del concreto.</td></tr>
+                <tr><td>Revenimiento</td><td>Medida de consistencia del concreto fresco.</td></tr>
+                <tr><td>TMA</td><td>Tamano maximo de agregado.</td></tr>
+                <tr><td>Calibracion</td><td>Evidencia de que un equipo mide correctamente dentro de vigencia.</td></tr>
+                <tr><td>No conformidad</td><td>Incumplimiento que requiere investigacion y correccion.</td></tr>
+                <tr><td>PDF controlado</td><td>Documento formal emitido por el sistema.</td></tr>
+                <tr><td>Hash</td><td>Huella digital que ayuda a detectar cambios.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="ejemplo">
+        <div class="section-header">
+          <div>
+            <h2>18. Flujo completo de ejemplo</h2>
+            <p>Recorrido con datos piloto.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <ol class="step-list">
+            <li>Entrar como <span class="code">capturista</span>.</li>
+            <li>Ir a <span class="code">Base de datos</span> y confirmar cliente <span class="code">PIL-CLI-001</span>, obra <span class="code">PIL-OBR-001</span> y solicitud <span class="code">PIL-SOL-001</span>.</li>
+            <li>Ir a <span class="code">Expediente</span> y revisar hoja <span class="code">PIL-HC-001</span>.</li>
+            <li>Ir a <span class="code">Operacion</span> y revisar cilindros a retirar o pendientes de ruptura.</li>
+            <li>Entrar como <span class="code">tecnico_laboratorio</span> y retirar o ensayar el cilindro correspondiente.</li>
+            <li>Entrar como <span class="code">revisor</span>, ir a <span class="code">Reportes</span>, emitir el reporte pendiente y abrir PDF.</li>
+            <li>Entrar como <span class="code">calidad</span> y revisar paquete de auditoria, equipos, no conformidades y documentos.</li>
+            <li>Entrar como <span class="code">consulta</span> y confirmar que puede consultar, pero no escribir.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section searchable" id="checklist">
+        <div class="section-header">
+          <div>
+            <h2>19. Checklist para capacitar a un usuario nuevo</h2>
+            <p>Marque cada punto conforme el usuario lo pueda realizar solo.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="progress" aria-label="Progreso del checklist"><span id="progressBar"></span></div>
+          <p id="progressText">0% completado</p>
+          <div class="checklist" id="trainingChecklist">
+            <label><input type="checkbox"> Entrar y cerrar sesion.</label>
+            <label><input type="checkbox"> Explicar que es cliente, obra, solicitud, muestra y cilindro.</label>
+            <label><input type="checkbox"> Buscar un expediente.</label>
+            <label><input type="checkbox"> Interpretar el estado de un cilindro.</label>
+            <label><input type="checkbox"> Saber cuando usar Base de datos.</label>
+            <label><input type="checkbox"> Capturar una hoja de campo de prueba.</label>
+            <label><input type="checkbox"> Explicar que no se firma sin conexion.</label>
+            <label><input type="checkbox"> Retirar un cilindro de prueba.</label>
+            <label><input type="checkbox"> Capturar una ruptura de prueba.</label>
+            <label><input type="checkbox"> Abrir un reporte PDF.</label>
+            <label><input type="checkbox"> Identificar un equipo vencido o bloqueado.</label>
+            <label><input type="checkbox"> Registrar una no conformidad de prueba.</label>
+            <label><input type="checkbox"> Consultar auditoria reciente.</label>
+            <label><input type="checkbox"> Saber a quien avisar si aparece un error.</label>
+          </div>
+          <div class="button-row">
+            <button class="btn secondary" type="button" id="resetChecklist">Reiniciar checklist</button>
+          </div>
+          <div class="callout">Este sistema ayuda a controlar informacion, pero no reemplaza el criterio tecnico ni los procedimientos aprobados del laboratorio.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="back-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">Arriba</button>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="modal-content">
+      <div class="modal-bar">
+        <strong>Vista ampliada</strong>
+        <button class="btn secondary" type="button" id="closeModal">Cerrar</button>
+      </div>
+      <img id="modalImage" src="" alt="Captura ampliada">
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const sections = Array.from(document.querySelectorAll(".searchable"));
+    const navLinks = Array.from(document.querySelectorAll(".nav a"));
+    const detailsItems = Array.from(document.querySelectorAll("details"));
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      sections.forEach((section) => {
+        const match = !query || section.textContent.toLowerCase().includes(query);
+        section.classList.toggle("hidden", !match);
+      });
+    });
+
+    document.getElementById("openAll").addEventListener("click", () => {
+      detailsItems.forEach((item) => item.open = true);
+    });
+
+    document.getElementById("closeAll").addEventListener("click", () => {
+      detailsItems.forEach((item) => item.open = false);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0.01 });
+
+    sections.forEach((section) => observer.observe(section));
+
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    document.querySelectorAll("[data-image]").forEach((button) => {
+      button.addEventListener("click", () => {
+        modalImage.src = button.dataset.image;
+        modal.classList.add("open");
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") modal.classList.remove("open");
+    });
+
+    const checklist = document.getElementById("trainingChecklist");
+    const checks = Array.from(checklist.querySelectorAll("input[type='checkbox']"));
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const storageKey = "lims-manual-training-checklist";
+
+    function updateProgress() {
+      const completed = checks.filter((item) => item.checked).length;
+      const percent = Math.round((completed / checks.length) * 100);
+      progressBar.style.width = percent + "%";
+      progressText.textContent = percent + "% completado (" + completed + " de " + checks.length + ")";
+      localStorage.setItem(storageKey, JSON.stringify(checks.map((item) => item.checked)));
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      saved.forEach((value, index) => {
+        if (checks[index]) checks[index].checked = Boolean(value);
+      });
+    } catch {
+      localStorage.removeItem(storageKey);
+    }
+
+    checks.forEach((item) => item.addEventListener("change", updateProgress));
+    document.getElementById("resetChecklist").addEventListener("click", () => {
+      checks.forEach((item) => item.checked = false);
+      updateProgress();
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
